@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JESUSxxTARKUB HUB - ROBLOX SCRIPTS</title>
+    <style>
+        /* สไตล์พื้นฐาน: ดำ-แดง */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a0a; /* ดำสนิท */
+            color: #fff; /* ตัวอักษรขาว */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* ซ่อน Scrollbar ตอนหน้า Splash */
+        }
+
+        /* --- 1. หน้า Splash Screen (JESUSxxTARKUB) --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000; /* ดำ */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; /* ให้อยู่บนสุด */
+            opacity: 1;
+            transition: opacity 1s ease-out; /* เอฟเฟกต์ค่อยๆ หายไป */
+        }
+
+        .splash-content h1 {
+            font-size: 4rem; /* ตัวใหญ่มาก */
+            color: #ff0000; /* แดงสด */
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #aa0000; /* แสงนีออนแดง */
+            animation: pulse 2s infinite; /* อนิเมชั่นเต้น */
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- 2. หน้าเนื้อหาหลัก (Main Content) --- */
+        #main-content {
+            display: none; /* ซ่อนไว้ก่อน */
+            padding: 20px;
+            overflow-y: auto; /* ให้เลื่อนลงได้ */
+            height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #ff0000; /* เส้นใต้สีแดง */
+            margin-bottom: 30px;
+        }
+
+        header h2 {
+            color: #ff0000;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* --- 3. ส่วนรายการสคริปต์ --- */
+        .script-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* จัดเรียงอัตโนมัติ */
+            gap: 20px;
+        }
+
+        .script-card {
+            background-color: #1a1a1a; /* เทาเข้ม */
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .script-card:hover {
+            transform: translateY(-5px); /* ยกตัวขึ้นตอนชี้ */
+            border-color: #ff0000; /* ขอบแดงตอนชี้ */
+        }
+
+        .script-map {
+            color: #ff0000; /* แดง */
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .script-title {
+            color: #ccc; /* เทาอ่อน */
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .script-code-box {
+            background-color: #000;
+            border-radius: 4px;
+            padding: 10px;
+            position: relative;
+        }
+
+        .script-code {
+            color: #00ff00; /* เขียวแบบ Matrix */
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            word-break: break-all; /* ให้ตัดคำถ้าความยาวเกิน */
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .copy-btn:hover {
+            background-color: #ff0000; /* แดงตอนชี้ */
+        }
+
+        /* สำหรับมือถือ */
+        @media (max-width: 768px) {
+            .splash-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1>JESUSxxTARKUB</h1>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h2>ROBLOX SCRIPT HUB (DELTA EXECUTOR)</h2>
+            <p>รวมสคริปต์ loadstring แบบเท่ๆ จัดเต็ม 100 สคริปต์</p>
+        </header>
+
+        <div class="script-container" id="script-list">
+            </div>
+    </div>
+
+    <script>
+        // --- ส่วนที่ 1: จัดการหน้า Splash Screen (5 วินาที) ---
+        window.addEventListener('load', () => {
+            const splash = document.getElementById('splash-screen');
+            const main = document.getElementById('main-content');
+
+            setTimeout(() => {
+                splash.style.opacity = '0'; // ค่อยๆ จางหาย
+                setTimeout(() => {
+                    splash.style.display = 'none'; // ซ่อน Splash
+                    main.style.display = 'block'; // แสดงเนื้อหาหลัก
+                    document.body.style.overflow = 'auto'; // ให้เลื่อนหน้าจอได้
+                }, 1000); // รอเอฟเฟกต์จาง 1 วินาที
+            }, 5000); // รอ 5 วินาที
+        });
+
+        // --- ส่วนที่ 2: ข้อมูลสคริปต์ 100 อัน (ตัวอย่าง 10 อันแรก + วนลูป) ---
+        // มึงสามารถเอา loadstring จริงๆ มาใส่แทนที่นี่ได้เลย
+        const scriptsData = [
+            { map: "Blox Fruits", title: "Raito Hub (Auto Farm, ESP, Raid)", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/raito/main/script.lua"))()' },
+            { map: "Blox Fruits", title: "Hoho Hub (Best Free Fruits)", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/hoho/main/script.lua"))()' },
+            { map: "King Legacy", title: "Legacy Hub (Auto Farm Level)", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/legacy/main/script.lua"))()' },
+            { map: "Pet Simulator 99", title: "PetSim Hub (Auto Collect Coins)", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/petsim/main/script.lua"))()' },
+            { map: "Brookhaven RP", title: "Admin Panel (Troll, Unlock All)", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/brookhaven/main/script.lua"))()' },
+            { map: "Doors", title: "Doors Hub (ESP, Auto Win)", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/doors/main/script.lua"))()' },
+            { map: "Blade Ball", title: "Auto Parry (Legit, No Ban)", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/bladeball/main/script.lua"))()' },
+            { map: "Murder Mystery 2", title: "MM2 Hub (ESP, Auto Kill)", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/mm2/main/script.lua"))()' },
+            { map: "Shindo Life", title: "Shindo Hub (Auto Farm Stat)", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/shindo/main/script.lua"))()' },
+            { map: "Anime Adventures", title: "AA Hub (Auto Play, Macro)", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/animeadv/main/script.lua"))()' },
+        ];
+
+        // วนลูปสร้างข้อมูลให้ครบ 100 อัน (เพื่อตัวอย่าง)
+        for (let i = 11; i <= 100; i++) {
+            scriptsData.push({
+                map: `General / Map ${i}`,
+                title: `Script Name ${i} (Delta Compatible)`,
+                code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/JESUSxxTARKUB/script${i}/main/key.lua"))()`
+            });
+        }
+
+        // --- ส่วนที่ 3: แสดงผลสคริปต์ลงหน้าเว็บ ---
+        const scriptList = document.getElementById('script-list');
+
+        scriptsData.forEach(script => {
+            const card = document.createElement('div');
+            card.className = 'script-card';
+
+            card.innerHTML = `
+                <div class="script-map">${script.map}</div>
+                <div class="script-title">${script.title}</div>
+                <div class="script-code-box">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <div class="script-code">${script.code}</div>
+                </div>
+            `;
+            scriptList.appendChild(card);
+        });
+
+        // --- ส่วนที่ 4: ฟังก์ชันก๊อปปี้โค้ด ---
+        function copyCode(button) {
+            const codeDiv = button.nextElementSibling;
+            const textToCopy = codeDiv.innerText;
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                button.innerText = "Copied!";
+                button.style.backgroundColor = "#00ff00"; // เขียว
+                setTimeout(() => {
+                    button.innerText = "Copy";
+                    button.style.backgroundColor = "#333"; // กลับเป็นเทา
+                }, 1500);
+            }).catch(err => {
+                console.error('ไม่สามารถก๊อปปี้ได้: ', err);
+                alert('การก๊อปปี้ล้มเหลว โปรดก๊อปปี้เอง');
+            });
+        }
+    </script>
+</body>
+</html>
